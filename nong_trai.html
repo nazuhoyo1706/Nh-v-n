@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nông Trại Xanh - Vườn cây và đàn gà vịt</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f1f8e8;color:#294b32}
+header{text-align:center;padding:20px 14px 12px;background:linear-gradient(#dff4ff,#f1f8e8)}
+header .eyebrow{font-size:.78rem;font-weight:850;letter-spacing:2px;color:#55845c}
+h1{margin:7px 0;color:#28633d;font-size:clamp(1.8rem,5vw,2.8rem)}
+header p{margin:0;color:#5b7d61}
+main{max-width:1000px;margin:auto;padding:14px}
+.stats{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:10px 0 16px}
+.stat{background:#fff;border:1px solid #d9e9d1;border-radius:999px;padding:9px 15px;font-weight:800;box-shadow:0 3px 10px #315a2710}
+.tools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+button{font:inherit;font-weight:750;border:0;border-radius:12px;padding:10px 14px;cursor:pointer;transition:.12s}
+button:hover{transform:translateY(-1px);filter:brightness(1.04)}
+button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.tool{background:#fff;border:1px solid #d6e6d0;color:#376745}
+.tool.active{background:#347b4a;color:#fff;border-color:#347b4a}
+.farm{position:relative;background:#a9d68c;border:5px solid #fff;border-radius:24px;overflow:hidden;box-shadow:0 9px 25px #315a2715}
+.sky{height:70px;background:linear-gradient(#bce8ff,#e5f7ff);position:relative}
+.sun{position:absolute;right:30px;top:12px;font-size:2.2rem}
+.cloud{position:absolute;left:22px;top:12px;font-size:2.2rem}
+.ground{padding:14px;background:linear-gradient(180deg,#9dd07c,#8dc46e)}
+.zone-title{font-size:1rem;font-weight:900;color:#285c35;margin:0 0 9px}
+.plots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:15px}
+.plot{min-height:116px;border:2px solid #c7a47a;background:#8b6041;border-radius:15px;color:#fff;text-align:center;padding:9px 5px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;box-shadow:inset 0 -5px #70482e}
+.plot .emoji{font-size:2.2rem;line-height:1.2}
+.plot small{font-size:.76rem;color:#fff7d9}
+.plot.ready{background:#a77b4f;border-color:#f6d879;box-shadow:inset 0 -5px #84552f,0 0 0 3px #ffef9a66}
+.animal-zone{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pen{border:3px solid #c99a62;border-radius:18px;background:#fff1d5;padding:10px;text-align:center;min-height:145px}
+.pen.duck{background:#e2f5ff;border-color:#8fc9e7}
+.pen h3{margin:0 0 7px;color:#684a2b}
+.pen.duck h3{color:#286080}
+.animals{font-size:2.7rem;min-height:52px;letter-spacing:2px}
+.pen p{margin:3px 0 9px;font-size:.85rem;color:#6d644f}
+.pen.duck p{color:#56798a}
+.pen button{background:#fff;border:1px solid #dfc49d;color:#76532e;padding:8px 10px;font-size:.88rem}
+.pen.duck button{border-color:#b9dce9;color:#326d8b}
+.bottom{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin-top:14px}
+.box{background:#fff;border:1px solid #d9e9d1;border-radius:18px;padding:14px}
+.box h2{font-size:1.05rem;margin:0 0 8px;color:#316b43}
+.box p{margin:5px 0;color:#617a63;font-size:.9rem}
+.shop{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.shop button{background:#edf7e9;color:#356b43;border:1px solid #d1e6c8;font-size:.88rem;padding:9px 11px}
+.message{background:#fff9df;border:1px solid #f1df9e;border-radius:13px;padding:11px 13px;margin-top:12px;color:#6b5a25;min-height:44px}
+.reset{background:#e7eee4;color:#506b54}
+footer{text-align:center;color:#6d8b70;font-size:.85rem;padding:18px}
+@media(max-width:600px){main{padding:10px}.plots{grid-template-columns:repeat(2,minmax(0,1fr))}.bottom{grid-template-columns:1fr}.animal-zone{gap:8px}.pen{padding:8px}.stat{padding:8px 11px;font-size:.9rem}}
+</style>
+</head>
+<body>
+<header>
+<div class="eyebrow">GIEO TRỒNG • CHĂM NUÔI • THU HOẠCH</div>
+<h1>🌻 Nông Trại Xanh</h1>
+<p>Chăm vườn cây, nuôi gà vịt và xây dựng nông trại của riêng bạn!</p>
+</header>
+<main>
+<div class="stats">
+<div class="stat">🪙 Xu: <span id="coins">30</span></div>
+<div class="stat">🌾 Thu hoạch: <span id="harvests">0</span></div>
+<div class="stat">🥚 Trứng: <span id="eggs">0</span></div>
+</div>
+<div class="tools">
+<button class="tool active" data-tool="water">💧 Tưới cây</button>
+<button class="tool" data-tool="plant">🌱 Gieo cây</button>
+<button class="tool" data-tool="harvest">🧺 Thu hoạch</button>
+<button class="tool" data-tool="feed">🌾 Cho ăn</button>
+<button class="tool reset" id="reset">↻ Chơi lại</button>
+</div>
+<section class="farm">
+<div class="sky"><span class="cloud">☁️</span><span class="sun">☀️</span></div>
+<div class="ground">
+<h2 class="zone-title">🌿 Khu vườn cây</h2>
+<div class="plots" id="plots"></div>
+<h2 class="zone-title">🐾 Khu chăn nuôi</h2>
+<div class="animal-zone">
+<div class="pen">
+<h3>🐔 Chuồng gà</h3>
+<div class="animals" id="chickens">🐔 🐔</div>
+<p id="chickenStatus">Gà đang khỏe mạnh</p>
+<button id="feedChicken">🌾 Cho gà ăn (3 xu)</button>
+<button id="collectEgg" style="margin-top:5px">🥚 Thu trứng</button>
+</div>
+<div class="pen duck">
+<h3>🦆 Ao vịt</h3>
+<div class="animals" id="ducks">🦆 🦆</div>
+<p id="duckStatus">Vịt đang bơi vui vẻ</p>
+<button id="feedDuck">🌾 Cho vịt ăn (3 xu)</button>
+<button id="collectDuckEgg" style="margin-top:5px">🥚 Nhặt trứng vịt</button>
+</div>
+</div>
+</div>
+</section>
+<div class="bottom">
+<section class="box">
+<h2>🛒 Cửa hàng nông trại</h2>
+<p>Mua thêm cây trồng hoặc mở rộng đàn vật nuôi bằng xu.</p>
+<div class="shop">
+<button id="buyTree">🌳 Cây ăn quả – 8 xu</button>
+<button id="buyFlower">🌼 Hoa – 5 xu</button>
+<button id="buyChicken">🐔 Thêm gà – 12 xu</button>
+<button id="buyDuck">🦆 Thêm vịt – 12 xu</button>
+</div>
+</section>
+<section class="box">
+<h2>📜 Cách chơi</h2>
+<p>1. Chọn công cụ phía trên rồi bấm vào ô đất.</p>
+<p>2. Tưới nước hoặc gieo cây. Cây đủ lớn sẽ có thể thu hoạch.</p>
+<p>3. Cho gà vịt ăn để chúng sẵn sàng tạo trứng.</p>
+<p>4. Thu hoạch để nhận xu và tiếp tục phát triển nông trại.</p>
+</section>
+</div>
+<div class="message" id="message" aria-live="polite">Chào mừng đến nông trại! Chọn Tưới cây hoặc Gieo cây rồi chạm vào một ô đất nhé.</div>
+<footer>🌱 Mỗi ngày chăm sóc một chút, nông trại sẽ xanh tươi hơn!</footer>
+</main>
+<script>
+const crops=[
+ {name:"Cà rốt",emoji:["🌱","🥕"],cost:3,reward:8},
+ {name:"Cây táo",emoji:["🌱","🌳","🍎"],cost:5,reward:12},
+ {name:"Hoa",emoji:["🌱","🌼"],cost:2,reward:7},
+ {name:"Bắp",emoji:["🌱","🌽"],cost:3,reward:9}
+];
+let coins=30,harvests=0,eggs=0,tool="water",chickenCount=2,duckCount=2,chickenFed=false,duckFed=false;
+let plots=Array.from({length:8},()=>({crop:null,growth:0,watered:false}));
+const $=id=>document.getElementById(id);
+function say(t){$("message").textContent=t}
+function updateStats(){$("coins").textContent=coins;$("harvests").textContent=harvests;$("eggs").textContent=eggs}
+function renderPlots(){
+ const root=$("plots");root.innerHTML="";
+ plots.forEach((p,i)=>{
+  const b=document.createElement("button");b.className="plot"+(p.crop&&p.growth>=2?" ready":"");
+  let icon="🟫",label="Ô đất trống",small="Chạm để thao tác";
+  if(p.crop){const c=crops[p.crop];icon=c.emoji[Math.min(p.growth,c.emoji.length-1)];label=c.name;small=p.growth>=2?"Đã lớn – thu hoạch!":p.watered?"Đã tưới":"Cần chăm sóc"}
+  b.innerHTML=`<span class="emoji">${icon}</span><strong>${label}</strong><small>${small}</small>`;
+  b.addEventListener("click",()=>plotAction(i));root.appendChild(b);
+ });
+}
+function plotAction(i){
+ const p=plots[i];
+ if(tool==="plant"){
+  if(p.crop!==null){say("Ô đất này đã có cây rồi. Hãy chọn ô đất trống.");return}
+  const choice=prompt("Gieo loại cây nào? Nhập 1: Cà rốt, 2: Cây táo, 3: Hoa, 4: Bắp","1");
+  const n=Number(choice)-1;if(!Number.isInteger(n)||n<0||n>=crops.length)return;
+  const c=crops[n];if(coins<c.cost){say("Bạn chưa đủ xu để mua hạt giống.");return}
+  coins-=c.cost;p.crop=n;p.growth=0;p.watered=false;say("Đã gieo "+c.name+"! Chọn Tưới cây để giúp cây phát triển.");updateStats();renderPlots();return
+ }
+ if(tool==="water"){
+  if(p.crop===null){say("Ô đất này còn trống. Hãy gieo cây trước nhé.");return}
+  if(p.growth>=2){say("Cây đã trưởng thành, hãy chọn Thu hoạch.");return}
+  if(p.watered){p.growth++;p.watered=false;say("Cây đã phát triển thêm một giai đoạn! Tưới tiếp để cây lớn.");}
+  else{p.watered=true;say("Đã tưới nước cho "+crops[p.crop].name+". Tưới thêm lần nữa để cây lớn lên.");}
+  renderPlots();return
+ }
+ if(tool==="harvest"){
+  if(p.crop===null||p.growth<2){say("Cây chưa sẵn sàng thu hoạch. Hãy chăm sóc thêm.");return}
+  const c=crops[p.crop];coins+=c.reward;harvests++;p.crop=null;p.growth=0;p.watered=false;say("Thu hoạch thành công! Bạn nhận được "+c.reward+" xu.");updateStats();renderPlots();return
+ }
+ if(tool==="feed"){say("Dùng nút Cho gà ăn hoặc Cho vịt ăn trong khu chăn nuôi nhé.");}
+}
+document.querySelectorAll("[data-tool]").forEach(b=>b.addEventListener("click",()=>{
+ tool=b.dataset.tool;document.querySelectorAll("[data-tool]").forEach(x=>x.classList.toggle("active",x===b));
+ say(tool==="water"?"Chọn một cây để tưới nước.":tool==="plant"?"Chọn ô đất trống để gieo hạt.":tool==="harvest"?"Chọn cây đã trưởng thành để thu hoạch.":"Chăm sóc đàn gà vịt ở khu chăn nuôi.");
+}));
+function feedAnimal(type){
+ if(coins<3){say("Bạn cần ít nhất 3 xu để mua thức ăn.");return}
+ coins-=3;
+ if(type==="chicken"){chickenFed=true;$("chickenStatus").textContent="Gà đã ăn no – có thể thu trứng";say("Bạn đã cho gà ăn. Hãy nhấn Thu trứng để nhận trứng.");}
+ else{duckFed=true;$("duckStatus").textContent="Vịt đã ăn no – có thể nhặt trứng";say("Bạn đã cho vịt ăn. Hãy nhấn Nhặt trứng vịt để nhận trứng.");}
+ updateStats();
+}
+$("feedChicken").addEventListener("click",()=>feedAnimal("chicken"));
+$("feedDuck").addEventListener("click",()=>feedAnimal("duck"));
+$("collectEgg").addEventListener("click",()=>{
+ if(!chickenFed){say("Hãy cho gà ăn trước khi thu trứng.");return}
+ eggs+=chickenCount;coins+=chickenCount*2;chickenFed=false;$("chickenStatus").textContent="Gà đang khỏe mạnh";say("Bạn thu được "+chickenCount+" trứng gà và "+chickenCount*2+" xu!");updateStats();
+});
+$("collectDuckEgg").addEventListener("click",()=>{
+ if(!duckFed){say("Hãy cho vịt ăn trước khi nhặt trứng.");return}
+ eggs+=duckCount;coins+=duckCount*2;duckFed=false;$("duckStatus").textContent="Vịt đang bơi vui vẻ";say("Bạn nhặt được "+duckCount+" trứng vịt và "+duckCount*2+" xu!");updateStats();
+});
+function buy(cost,fn,msg){if(coins<cost){say("Bạn chưa đủ xu.");return}coins-=cost;fn();say(msg);updateStats();renderPlots()}
+$("buyTree").addEventListener("click",()=>buy(8,()=>{let p=plots.find(x=>x.crop===null);if(p){p.crop=1;p.growth=0;p.watered=false}else coins+=8},"Đã mua cây ăn quả và trồng vào vườn!"));
+$("buyFlower").addEventListener("click",()=>buy(5,()=>{let p=plots.find(x=>x.crop===null);if(p){p.crop=2;p.growth=0;p.watered=false}else coins+=5},"Đã mua hoa và trồng vào vườn!"));
+$("buyChicken").addEventListener("click",()=>buy(12,()=>{chickenCount++;$("chickens").textContent="🐔 ".repeat(chickenCount).trim();$("feedChicken").textContent="🌾 Cho gà ăn (3 xu)"},"Nông trại có thêm một chú gà!"));
+$("buyDuck").addEventListener("click",()=>buy(12,()=>{duckCount++;$("ducks").textContent="🦆 ".repeat(duckCount).trim();},"Nông trại có thêm một chú vịt!"));
+$("reset").addEventListener("click",()=>{
+ coins=30;harvests=0;eggs=0;chickenCount=2;duckCount=2;chickenFed=false;duckFed=false;
+ plots=Array.from({length:8},()=>({crop:null,growth:0,watered:false}));
+ $("chickens").textContent="🐔 🐔";$("ducks").textContent="🦆 🦆";$("chickenStatus").textContent="Gà đang khỏe mạnh";$("duckStatus").textContent="Vịt đang bơi vui vẻ";
+ updateStats();renderPlots();say("Nông trại đã được làm mới. Bắt đầu gieo trồng và chăm sóc nhé!");
+});
+updateStats();renderPlots();
+</script>
+</body>
+</html>
